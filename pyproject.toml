@@ -1,0 +1,10 @@
+[project]
+name = "cronlint-cli"
+version = "0.1.0"
+description = "Crontab linter for invalid fields and overlapping schedules."
+requires-python = ">=3.10"
+authors = [{ name = "nknown-boy-m" }]
+dependencies = []
+
+[project.scripts]
+cronlint = "cronlint.cli:main"
