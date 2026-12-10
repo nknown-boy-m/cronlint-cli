@@ -21,6 +21,11 @@ class ParseSpecTest(unittest.TestCase):
         with self.assertRaises(CronSyntaxError):
             parse_spec('61 * * * * echo bad')
 
+    def test_daily_macro(self):
+        spec, command = parse_spec('@daily echo ok')
+        self.assertEqual(spec.hours, frozenset({0}))
+        self.assertEqual(command, 'echo ok')
+
 
 class CrontabTest(unittest.TestCase):
     def test_skips_comments_and_env(self):
